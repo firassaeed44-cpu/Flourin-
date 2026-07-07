@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="فلورين للسفر والسياحة - أفضل العروض اليومية للفنادق والرحلات السياحية">
+    <meta name="keywords" content="سياحة, سفر, فنادق, رحلات, حجوزات, فلورين">
+    <meta name="author" content="Florin Tours">
+    <meta property="og:title" content="فلورين للسفر والسياحة | Florin Tours">
+    <meta property="og:description" content="اكتشف أفضل العروض اليومية للفنادق والرحلات السياحية بأفضل الأسعار">
+    <meta property="og:url" content="https://flourin.com">
+    <meta property="og:type" content="website">
+    <title>فلورين للسفر والسياحة | Florin Tours</title>
+    <link rel="canonical" href="https://flourin.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #0d6efd;
+            --secondary-color: #0dcaf0;
+            --dark-color: #0b3c5d;
+            --light-bg: #f8f9fa;
+            --success-color: #198754;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            flex-wrap: wrap;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            height: 60px;
+            width: auto;
+        }
+
+        .company-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--dark-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: bold;
+            transition: color 0.3s ease;
+            padding: 8px 0;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(11, 60, 93, 0.9), rgba(13, 110, 253, 0.8)), url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            font-weight: 900;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.95;
+        }
+
+        /* Offers Section */
+        .section-title {
+            text-align: center;
+            margin: 50px 0 30px;
+            color: var(--dark-color);
+            font-weight: 900;
+            font-size: 2rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            padding: 0 5%;
+            margin-bottom: 60px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .offer-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+        }
+
+        .offer-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .offer-card:hover .offer-img {
+            transform: scale(1.05);
+        }
+
+        .offer-content {
+            padding: 25px;
+        }
+
+        .offer-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+
+        .offer-price {
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.4rem;
+            margin: 12px 0;
+        }
+
+        .offer-content p {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .btn-book {
+            display: inline-block;
+            width: 100%;
+            padding: 12px 20px;
+            background: var(--primary-color);
+            color: white;
+            text-align: center;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn-book:hover {
+            background: var(--dark-color);
+            transform: translateY(-2px);
+        }
+
+        .btn-book:active {
+            transform: translateY(0);
+        }
+
+        /* Booking Form Section */
+        .booking-section {
+            background: white;
+            padding: 40px 5%;
+            max-width: 650px;
+            margin: 0 auto 60px;
+            border-radius: 15px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.08);
+        }
+
+        .booking-section .section-title {
+            margin-top: 0;
+            font-size: 1.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 700;
+            color: var(--dark-color);
+            font-size: 1rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            outline: none;
+            font-size: 1rem;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.1);
+        }
+
+        .form-group input::placeholder {
+            color: #aaa;
+        }
+
+        .btn-submit {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: var(--secondary-color);
+            color: var(--dark-color);
+            text-align: center;
+            border: none;
+            border-radius: 8px;
+            font-weight: 900;
+            font-size: 1.1rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            margin-top: 30px;
+        }
+
+        .btn-submit:hover {
+            background: #0aa2c0;
+            transform: translateY(-2px);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        .success-message {
+            display: none;
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+            font-weight: bold;
+            border: 1px solid #c3e6cb;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Admin Dashboard Section */
+        .admin-section {
+            background: #eef2f7;
+            padding: 50px 5%;
+            margin-top: 30px;
+            border-top: 3px solid var(--primary-color);
+        }
+
+        .admin-section .section-title {
+            color: var(--dark-color);
+        }
+
+        .admin-info {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .admin-table-container {
+            overflow-x: auto;
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+            min-width: 600px;
+        }
+
+        table th,
+        table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #eee;
+        }
+
+        table th {
+            background-color: var(--dark-color);
+            color: white;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        table tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: white;
+            white-space: nowrap;
+            display: inline-block;
+        }
+
+        .badge-visa {
+            background-color: #ffc107;
+            color: #000;
+        }
+
+        .badge-vodafone {
+            background-color: #e60000;
+        }
+
+        .no-bookings {
+            text-align: center;
+            padding: 30px;
+            color: #999;
+            font-size: 1.1rem;
+        }
+
+        .btn-clear {
+            display: block;
+            margin: 20px auto 0;
+            padding: 10px 25px;
+            background: var(--danger-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-clear:hover {
+            background: #c82333;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 25px 20px;
+            font-size: 0.95rem;
+        }
+
+        footer a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        footer .footer-domain {
+            direction: ltr;
+            display: inline-block;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .nav-links {
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero {
+                padding: 60px 15px;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+            }
+
+            .offers-grid {
+                grid-template-columns: 1fr;
+                padding: 0 3%;
+            }
+
+            .booking-section {
+                padding: 25px 4%;
+            }
+
+            .admin-table-container {
+                padding: 15px;
+            }
+
+            table {
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .company-name {
+                font-size: 1.1rem;
+            }
+
+            .logo-img {
+                height: 45px;
+            }
+
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo-container">
+            <img src="https://prod-files-secure.s3.us-west-2.amazonaws.com/df970b59-4de4-473d-9d47-688f8d977461/c6c4ea66-9b8e-49c7-b47e-8519cca4b8cb/image.png" alt="Florin Tours Logo" class="logo-img">
+            <span class="company-name">فلورين للسفر والسياحة</span>
+        </div>
+        <nav class="nav-links" aria-label="التنقل الرئيسي">
+            <a href="#offers">العروض اليومية</a>
+            <a href="#booking">احجز الآن</a>
+            <a href="#admin-panel">لوحة التحكم</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" aria-label="القسم الترحيبي">
+        <h1>مرحباً بك في فلورين للسفر والسياحة</h1>
+        <p>اكتشف أفضل العروض اليومية للفنادق والرحلات السياحية بأفضل الأسعار</p>
+    </section>
+
+    <!-- Offers Section -->
+    <section id="offers" aria-label="العروض السياحية">
+        <h2 class="section-title">العروض السياحية اليومية</h2>
+        <div class="offers-grid">
+            <!-- Offer 1 -->
+            <article class="offer-card">
+                <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=500&q=80" alt="فندق 5 نجوم مطل على البحر" class="offer-img" loading="lazy">
+                <div class="offer-content">
+                    <h3>إقامة بفندق 5 نجوم مطل على البحر</h3>
+                    <p class="offer-price">150$ / ليلة</p>
+                    <p>شامل الإفطار والخدمات الترفيهية الفاخرة.</p>
+                    <button class="btn-book" onclick="selectOffer('فندق 5 نجوم مطل على البحر')" aria-label="احجز عرض الفندق">احجز هذا العرض</button>
+                </div>
+            </article>
+            <!-- Offer 2 -->
+            <article class="offer-card">
+                <img src="https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=500&q=80" alt="رحلة بحرية باليخت مع الغوص" class="offer-img" loading="lazy">
+                <div class="offer-content">
+                    <h3>رحلة بحرية باليخت مع الغوص</h3>
+                    <p class="offer-price">80$ / فرد</p>
+                    <p>رحلة يوم كامل تشمل الغداء ومعدات الغوص المجانية.</p>
+                    <button class="btn-book" onclick="selectOffer('رحلة بحرية باليخت')" aria-label="احجز عرض الرحلة البحرية">احجز هذا العرض</button>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Booking Form Section -->
+    <section id="booking" class="booking-section" aria-label="نموذج الحجز">
+        <h2 class="section-title">طلب حجز سريع</h2>
+        <form id="bookingForm" onsubmit="submitBooking(event)" novalidate>
+            <div class="form-group">
+                <label for="clientName">الاسم الكامل</label>
+                <input type="text" id="clientName" required placeholder="أدخل اسمك بالكامل" autocomplete="name">
+            </div>
+            <div class="form-group">
+                <label for="clientPhone">رقم الهاتف (واتساب)</label>
+                <input type="tel" id="clientPhone" required placeholder="مثال: 010xxxxxxxx" autocomplete="tel" pattern="[0-9]{10,15}">
+            </div>
+            <div class="form-group">
+                <label for="selectedOffer">العرض المطلوب</label>
+                <select id="selectedOffer" required>
+                    <option value="">-- اختر العرض --</option>
+                    <option value="فندق 5 نجوم مطل على البحر">فندق 5 نجوم مطل على البحر</option>
+                    <option value="رحلة بحرية باليخت">رحلة بحرية باليخت</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="paymentMethod">طريقة الدفع المفضلة</label>
+                <select id="paymentMethod" required>
+                    <option value="فيزا">فيزا كارد (Visa)</option>
+                    <option value="فودافون كاش">فودافون كاش (Vodafone Cash)</option>
+                </select>
+            </div>
+            <button type="submit" class="btn-submit">تأكيد الحجز والدفع</button>
+        </form>
+        <div id="successMessage" class="success-message" role="alert"></div>
+    </section>
+
+    <!-- Admin Dashboard Section -->
+    <section id="admin-panel" class="admin-section" aria-label="لوحة تحكم المالك">
+        <h2 class="section-title">لوحة تحكم فلورين</h2>
+        <p class="admin-info">يتم حفظ الحجوزات هنا تلقائياً على متصفحك الحالي.</p>
+        <div class="admin-table-container">
+            <table id="bookingsTable" aria-label="جدول الحجوزات">
+                <thead>
+                    <tr>
+                        <th>الاسم</th>
+                        <th>الهاتف</th>
+                        <th>العرض</th>
+                        <th>طريقة الدفع</th>
+                        <th>التاريخ</th>
+                    </tr>
+                </thead>
+                <tbody id="bookingsTableBody">
+                    <tr>
+                        <td colspan="5" class="no-bookings">لا توجد حجوزات حالياً</td>
+                    </tr>
+                </tbody>
+            </table>
+            <button id="clearBookings" class="btn-clear" onclick="clearAllBookings()" style="display: none;">مسح جميع الحجوزات</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 جميع الحقوق محفوظة لشركة فلورين للسفر والسياحة</p>
+        <p>الموقع الرسمي: <span class="footer-domain">🌐 flourin.com</span></p>
+        <p>للتواصل: <a href="mailto:info@flourin.com">info@flourin.com</a></p>
+    </footer>
+
+    <script>
+        // دالة اختيار العرض والتمرير إلى نموذج الحجز
+        function selectOffer(offerName) {
+            const offerSelect = document.getElementById('selectedOffer');
+            const bookingSection = document.getElementById('booking');
+            
+            // تعيين العرض المختار في القائمة المنسدلة
+            for (let i = 0; i < offerSelect.options.length; i++) {
+                if (offerSelect.options[i].value === offerName) {
+                    offerSelect.selectedIndex = i;
+                    break;
+                }
+            }
+            
+            // التمرير السلس إلى نموذج الحجز
+            bookingSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            
+            // تركيز على أول حقل في النموذج
+            setTimeout(() => {
+                document.getElementById('clientName').focus();
+            }, 500);
+        }
+
+        // دالة تقديم الحجز
+        function submitBooking(event) {
+            event.preventDefault();
+            
+            // الحصول على قيم النموذج
+            const clientName = document.getElementById('clientName').value.trim();
+            const clientPhone = document.getElementById('clientPhone').value.trim();
+            const selectedOffer = document.getElementById('selectedOffer').value;
+            const paymentMethod = document.getElementById('paymentMethod').value;
+            
+            // التحقق من صحة البيانات
+            if (!clientName || !clientPhone || !selectedOffer || !paymentMethod) {
+                alert('الرجاء ملء جميع الحقول المطلوبة');
+                return;
+            }
+            
+            // التحقق من صحة رقم الهاتف (أرقام فقط، 10-15 رقم)
+            const phoneRegex = /^[0-9]{10,15}$/;
+            if (!phoneRegex.test(clientPhone)) {
+                alert('الرجاء إدخال رقم هاتف صحيح (10-15 رقم)');
+                return;
+            }
+            
+            // إنشاء كائن الحجز
+            const booking = {
+                id: Date.now(),
+                clientName: clientName,
+                clientPhone: clientPhone,
+                selectedOffer: selectedOffer,
+                paymentMethod: paymentMethod,
+                bookingDate: new Date().toLocaleString('ar-EG', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                })
+            };
+            
+            // حفظ الحجز في localStorage
+            saveBooking(booking);
+            
+            // عرض رسالة نجاح
+            const successMessage = document.getElementById('successMessage');
+            successMessage.textContent = `✅ تم تأكيد حجزك بنجاح! شكراً لك ${clientName}. سنتواصل معك قريباً على رقم ${clientPhone}.`;
+            successMessage.classList.add('show');
+            
+            // إعادة تعيين النموذج
+            document.getElementById('bookingForm').reset();
+            
+            // تحديث جدول الحجوزات
+            displayBookings();
+            
+            // إخفاء رسالة النجاح بعد 5 ثواني
+            setTimeout(() => {
+                successMessage.classList.remove('show');
+            }, 5000);
+            
+            // التمرير إلى لوحة التحكم (اختياري)
+            // document.getElementById('admin-panel').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // دالة حفظ الحجز في localStorage
+        function saveBooking(booking) {
+            let bookings = JSON.parse(localStorage.getItem('florinBookings')) || [];
+            bookings.push(booking);
+            localStorage.setItem('florinBookings', JSON.stringify(bookings));
+        }
+
+        // دالة عرض الحجوزات في الجدول
+        function displayBookings() {
+            const bookings = JSON.parse(localStorage.getItem('florinBookings')) || [];
+            const tableBody = document.getElementById('bookingsTableBody');
+            const clearButton = document.getElementById('clearBookings');
+            
+            if (bookings.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="5" class="no-bookings">لا توجد حجوزات حالياً</td></tr>';
+                clearButton.style.display = 'none';
+                return;
+            }
+            
+            // عرض الحجوزات (الأحدث أولاً)
+            let html = '';
+            bookings.reverse().forEach(booking => {
+                const badgeClass = booking.paymentMethod === 'فيزا' ? 'badge-visa' : 'badge-vodafone';
+                html += `
+                    <tr>
+                        <td><strong>${escapeHtml(booking.clientName)}</strong></td>
+                        <td dir="ltr" style="text-align: left;">${escapeHtml(booking.clientPhone)}</td>
+                        <td>${escapeHtml(booking.selectedOffer)}</td>
+                        <td><span class="badge ${badgeClass}">${escapeHtml(booking.paymentMethod)}</span></td>
+                        <td>${escapeHtml(booking.bookingDate)}</td>
+                    </tr>
+                `;
+            });
+            
+            tableBody.innerHTML = html;
+            clearButton.style.display = 'block';
+        }
+
+        // دالة مسح جميع الحجوزات
+        function clearAllBookings() {
+            if (confirm('هل أنت متأكد من مسح جميع الحجوزات؟ لا يمكن التراجع عن هذا الإجراء.')) {
+                localStorage.removeItem('florinBookings');
+                displayBookings();
+                alert('تم مسح جميع الحجوزات بنجاح');
+            }
+        }
+
+        // دالة لمنع هجمات XSS
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // تحميل الحجوزات عند فتح الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            displayBookings();
+            
+            // إضافة مستمع حدث لزر المسح
+            document.getElementById('clearBookings').addEventListener('click', clearAllBookings);
+        });
+
+        // معالجة الأخطاء العامة
+        window.addEventListener('error', function(e) {
+            console.error('حدث خطأ في الموقع:', e.message);
+        });
+    </script>
+</body>
+</html>
